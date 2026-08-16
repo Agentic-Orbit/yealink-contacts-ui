@@ -3,7 +3,7 @@ import { createColumnHelper, type ColumnDef } from "@tanstack/react-table";
 import { useMemo, useState } from "react";
 
 import { ConfirmDialog } from "../components/ConfirmDialog";
-import { DataTable } from "../components/DataTable";
+import { DataTable, dataTableFeatures } from "../components/DataTable";
 import { QueryStatePanel } from "../components/QueryStatePanel";
 import { SectionCard } from "../components/SectionCard";
 import { useDebouncedValue } from "../hooks/useDebouncedValue";
@@ -11,7 +11,7 @@ import { useToast } from "../hooks/useToast";
 import { api } from "../lib/api";
 import type { Contact } from "../types/api";
 
-const columnHelper = createColumnHelper<Contact>();
+const columnHelper = createColumnHelper<typeof dataTableFeatures, Contact>();
 const PAGE_SIZE = 25;
 
 export function ContactsPage() {
@@ -51,7 +51,7 @@ export function ContactsPage() {
     onError: (error: Error) => toast.push("error", error.message),
   });
 
-  const columns = useMemo<ColumnDef<Contact, any>[]>(
+  const columns = useMemo<ColumnDef<typeof dataTableFeatures, Contact, any>[]>(
     () => [
       columnHelper.accessor("full_name", { header: "Name", cell: (info) => info.getValue() ?? "Unnamed" }),
       columnHelper.accessor("organization", { header: "Organization", cell: (info) => info.getValue() ?? "—" }),

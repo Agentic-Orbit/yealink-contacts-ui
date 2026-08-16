@@ -1,9 +1,11 @@
 import {
   flexRender,
-  getCoreRowModel,
-  useReactTable,
+  tableFeatures,
+  useTable,
   type ColumnDef,
 } from "@tanstack/react-table";
+
+export const dataTableFeatures = tableFeatures({});
 
 export function DataTable<TData extends object>({
   columns,
@@ -11,15 +13,15 @@ export function DataTable<TData extends object>({
   emptyMessage = "No rows to display.",
   caption,
 }: {
-  columns: ColumnDef<TData, any>[];
+  columns: ColumnDef<typeof dataTableFeatures, TData, any>[];
   data: TData[];
   emptyMessage?: string;
   caption?: string;
 }) {
-  const table = useReactTable({
+  const table = useTable({
+    features: dataTableFeatures,
     data,
     columns,
-    getCoreRowModel: getCoreRowModel(),
   });
 
   return (
@@ -43,7 +45,7 @@ export function DataTable<TData extends object>({
           {table.getRowModel().rows.length ? (
             table.getRowModel().rows.map((row) => (
               <tr key={row.id}>
-                {row.getVisibleCells().map((cell) => (
+                {row.getAllCells().map((cell) => (
                   <td key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
                 ))}
               </tr>
