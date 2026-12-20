@@ -1,11 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { startRegistration } from "@simplewebauthn/browser";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { useAuth } from "../auth/AuthProvider";
 import { useToast } from "../../hooks/useToast";
 import { api } from "../../lib/api";
-import { buildPasskeyLabel, buildPasskeyLabelFromBrowser } from "./buildPasskeyLabel";
+import { buildPasskeyLabel } from "./buildPasskeyLabel";
 
 function formatPasskeyClientError(error: Error): string {
   if (error.name === "InvalidStateError" || error.message.includes("InvalidStateError")) {
@@ -33,13 +33,8 @@ export function useSettingsPage() {
     queryKey: ["auth", "passkeys", "suggested-label"],
     queryFn: api.getPasskeySuggestedLabel,
   });
-  const [passkeyLabel, setPasskeyLabel] = useState(buildPasskeyLabelFromBrowser);
-
-  useEffect(() => {
-    if (suggestedLabelQuery.data) {
-      setPasskeyLabel(buildPasskeyLabel(suggestedLabelQuery.data));
-    }
-  }, [suggestedLabelQuery.data]);
+  const [labelDraft, setPasskeyLabel] = useState<string>();
+  const passkeyLabel = labelDraft ?? buildPasskeyLabel(suggestedLabelQuery.data);
 
   const updateMutation = useMutation({
     mutationFn: api.updateAppSettings,
@@ -61,11 +56,7 @@ export function useSettingsPage() {
     onSuccess: async () => {
       toast.push("success", "Passkey added.");
       await queryClient.invalidateQueries({ queryKey: ["auth", "passkeys"] });
-      const suggested = await queryClient.fetchQuery({
-        queryKey: ["auth", "passkeys", "suggested-label"],
-        queryFn: api.getPasskeySuggestedLabel,
-      });
-      setPasskeyLabel(buildPasskeyLabel(suggested));
+      setPasskeyLabel(undefined);
       await refresh();
     },
     onError: (error: Error) => toast.push("error", formatPasskeyClientError(error)),

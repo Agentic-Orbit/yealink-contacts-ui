@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, type ReactNode } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 
 import type { AppSettings, Source, SourceCreatePayload, SourceType } from "../../types/api";
 import {
@@ -142,7 +142,7 @@ export function SourceForm({
     formState: { errors },
   } = form;
 
-  const selectedType = form.watch("type");
+  const selectedType = useWatch({ control: form.control, name: "type" });
 
   useEffect(() => {
     form.reset(getSourceFormDefaults(source, defaults));

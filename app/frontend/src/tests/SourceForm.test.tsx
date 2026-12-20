@@ -58,3 +58,18 @@ test("shows inline validation errors before submitting an incomplete source", as
   expect(screen.getByText("Enter a source name with at least 2 characters.")).toBeInTheDocument();
   expect(screen.getByText("Enter a slug with at least 2 characters.")).toBeInTheDocument();
 });
+
+test("updates instructions and credentials when changing source type", async () => {
+  const user = userEvent.setup();
+  render(<SourceForm submitLabel="Save" onSubmit={vi.fn()} />);
+  const type = screen.getByRole("combobox", { name: /^Type/ });
+  expect(screen.getByText("Set up CardDAV")).toBeVisible();
+  await user.selectOptions(type, "google");
+  expect(screen.getByText("Set up Google Contacts")).toBeVisible();
+  expect(screen.getByText("Google Client ID")).toBeVisible();
+  expect(screen.queryByText("Server URL")).toBeNull();
+  await user.selectOptions(type, "nextcloud_carddav");
+  expect(screen.getByText("Set up Nextcloud Contacts")).toBeVisible();
+  expect(screen.getByText("Server URL")).toBeVisible();
+  expect(screen.queryByText("Google Client ID")).toBeNull();
+});
