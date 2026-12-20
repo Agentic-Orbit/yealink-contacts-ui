@@ -22,6 +22,31 @@ Local admin tool for importing, normalizing, filtering, previewing, and serving 
 - Release-ready container images for backend and frontend
 - GitHub Actions for CI, tagged releases, Docker Hub publishing, and SBOM generation
 
+## Standalone CSV converter
+
+For a one-time export, build the German-language converter from the repository root.
+
+```bash
+cd app/frontend
+npm ci
+npm run build:converter
+```
+
+Open `build/tools/yealink-telefonbuch/index.html` locally from the frontend directory,
+or run `npm run preview:converter` and open `/tools/yealink-telefonbuch/` on the printed local address.
+The single file embeds its scripts, styles and font. It works offline and needs no account, database or API.
+The regular app build and container do not serve this tool.
+
+Try **Mit Beispieldaten testen** or choose a UTF-8 CSV with a header and one separator
+(comma, semicolon or tab). Select one display name and one phone column. The converter
+accepts up to 2 MiB, 5,000 data rows, 64 columns and 1,024 characters per field.
+Use text columns in your spreadsheet to preserve leading zeros. Review the original line numbers
+and omitted records before downloading. Duplicate entries and shared numbers are flagged and kept.
+
+The **XML** tab shows the exact download. **Zurücksetzen** clears the current input and preview.
+Downloaded files stay on disk. Follow **Wie kommt die Datei aufs Telefon?** to place the XML
+on a protected internal server and test your phone. Check device and firmware limits separately.
+
 ## Versioning and releases
 
 This project uses Semantic Versioning.
@@ -342,6 +367,19 @@ Frontend:
 cd app/frontend
 npm run test -- --run
 npm run build
+```
+
+Run the converter coverage check and standalone browser tests from the repository root.
+The browser suite uses the static build and a local Chromium installation.
+
+```bash
+cd app/frontend
+npm run test:converter
+npm run build:converter
+cd ../../e2e
+npm ci
+npx playwright install chromium
+npm run test:converter
 ```
 
 ## Open-source project hygiene
