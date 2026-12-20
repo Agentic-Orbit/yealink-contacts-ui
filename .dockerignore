@@ -1,5 +1,12 @@
 .git
 .github
+.omx
+**/*.db
+**/*.db-*
+**/*.sqlite*
+**/.env
+**/.env.local
+e2e/
 .DS_Store
 .env
 .env.local

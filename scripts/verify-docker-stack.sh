@@ -135,7 +135,7 @@ docker rm -f "$STANDALONE_FRONTEND" >/dev/null
 echo "Starting smoke-test stack on frontend port $FRONTEND_PORT..."
 BACKEND_IMAGE="$BACKEND_IMAGE" \
 FRONTEND_IMAGE="$FRONTEND_IMAGE" \
-FRONTEND_PORT="$FRONTEND_PORT" \
+FRONTEND_PORT="127.0.0.1:$FRONTEND_PORT" \
 docker compose -p "$PROJECT" up -d
 
 wait_for_url "frontend-proxy" "http://127.0.0.1:$FRONTEND_PORT/healthz"

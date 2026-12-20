@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
+import { testPort } from "./helpers/testPort";
 
-const port = 24186;
+const port = testPort("E2E_CONVERTER_PORT", 24186);
 const baseURL = `http://127.0.0.1:${port}/tools/yealink-telefonbuch/`;
 
 export default defineConfig({

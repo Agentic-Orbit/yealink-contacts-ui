@@ -1,7 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
+import { testPort } from "./helpers/testPort";
 
-const backendPort = process.env.E2E_BACKEND_PORT ?? "8000";
-const frontendPort = process.env.E2E_FRONTEND_PORT ?? "5173";
+const backendPort = testPort("E2E_BACKEND_PORT", 8000);
+const frontendPort = testPort("E2E_FRONTEND_PORT", 5173);
 const baseURL = process.env.E2E_BASE_URL ?? `http://localhost:${frontendPort}`;
 
 const backendEnv = {
@@ -37,7 +38,8 @@ export default defineConfig({
       env: backendEnv,
     },
     {
-      command: `cd ../app/frontend && npm run dev -- --host localhost --port ${frontendPort}`,
+      command: `cd ../app/frontend && npm run dev -- --host localhost --port ${frontendPort} --strictPort`,
+      env: { E2E_BACKEND_PORT: String(backendPort) },
       url: baseURL,
       reuseExistingServer: false,
       timeout: 120_000,

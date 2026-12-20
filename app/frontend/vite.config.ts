@@ -1,6 +1,13 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
-import type { ProxyOptions } from "vite";
+import { loadEnv, type ProxyOptions } from "vite";
+
+const { E2E_BACKEND_PORT } = loadEnv("test", false, "E2E_BACKEND_PORT");
+const backendPort = Number(E2E_BACKEND_PORT ?? 8000);
+if (!Number.isInteger(backendPort) || backendPort < 1 || backendPort > 65535) {
+  throw new Error("Invalid E2E_BACKEND_PORT");
+}
+const backend = `http://127.0.0.1:${backendPort}`;
 
 type ProxyRequest = {
   setHeader: (name: string, value: string) => void;
@@ -51,8 +58,8 @@ export default defineConfig({
     host: "0.0.0.0",
     port: 5173,
     proxy: {
-      "/api": withForwardedClientIp("http://127.0.0.1:8000"),
-      "/healthz": withForwardedClientIp("http://127.0.0.1:8000"),
+      "/api": withForwardedClientIp(backend),
+      "/healthz": withForwardedClientIp(backend),
     },
   },
   test: {
