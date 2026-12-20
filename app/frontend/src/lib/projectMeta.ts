@@ -1,7 +1,7 @@
 export const projectMeta = {
-  repositoryUrl: import.meta.env.VITE_GITHUB_URL ?? "https://github.com/MrRagga-/yealink-contacts-ui",
-  issuesUrl: import.meta.env.VITE_GITHUB_ISSUES_URL ?? "https://github.com/MrRagga-/yealink-contacts-ui/issues",
+  repositoryUrl: import.meta.env.VITE_GITHUB_URL ?? "https://github.com/Agentic-Orbit/yealink-contacts-ui",
+  issuesUrl: import.meta.env.VITE_GITHUB_ISSUES_URL ?? "https://github.com/Agentic-Orbit/yealink-contacts-ui/issues",
   dockerHubUrl: import.meta.env.VITE_DOCKERHUB_URL ?? "https://hub.docker.com/r/mrragga/yealink-contacts-ui",
-  supportUrl: import.meta.env.VITE_SUPPORT_URL ?? "https://github.com/MrRagga-/yealink-contacts-ui/blob/main/SUPPORT.md",
+  supportUrl: import.meta.env.VITE_SUPPORT_URL ?? "https://github.com/Agentic-Orbit/yealink-contacts-ui/blob/main/SUPPORT.md",
   licenseName: "Apache-2.0",
 } as const;

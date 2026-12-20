@@ -23,4 +23,4 @@ This package provides:
 
 Project repository:
 
-- https://github.com/MrRagga-/yealink-contacts-ui
+- https://github.com/Agentic-Orbit/yealink-contacts-ui

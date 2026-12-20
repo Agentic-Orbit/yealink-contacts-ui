@@ -106,4 +106,4 @@ Keep that host directory across updates and backups if you want to preserve all 
 
 ## Project Source
 
-- GitHub: [MrRagga-/yealink-contacts-ui](https://github.com/MrRagga-/yealink-contacts-ui)
+- GitHub: [Agentic-Orbit/yealink-contacts-ui](https://github.com/Agentic-Orbit/yealink-contacts-ui)

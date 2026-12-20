@@ -11,7 +11,7 @@ Use GitHub Issues for:
 
 Repository:
 
-- [GitHub issues](https://github.com/MrRagga-/yealink-contacts-ui/issues)
+- [GitHub issues](https://github.com/Agentic-Orbit/yealink-contacts-ui/issues)
 
 ## Security issues
 
