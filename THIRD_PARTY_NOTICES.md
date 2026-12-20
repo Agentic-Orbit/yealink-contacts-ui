@@ -32,6 +32,9 @@ Notable direct dependencies include:
 - Zod
 - Vite
 - Vitest
+- Manrope (SIL Open Font License 1.1), bundled locally in the standalone converter
+
+The standalone converter embeds the license texts for Manrope, React, React DOM and Scheduler.
 
 ## Container and CI ecosystem
 

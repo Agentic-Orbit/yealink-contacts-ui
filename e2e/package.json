@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "playwright test",
+    "test:converter": "playwright test --config playwright.converter.config.ts",
     "test:headed": "playwright test --headed"
   },
   "devDependencies": {
