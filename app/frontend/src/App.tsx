@@ -3,6 +3,7 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
 import { Layout } from "./components/Layout";
 import { AccessDeniedPage } from "./features/auth/AccessDeniedPage";
+import { AuthScreen } from "./features/auth/AuthScreen";
 import { LoginPage } from "./features/auth/LoginPage";
 import { PasswordChangePage } from "./features/auth/PasswordChangePage";
 import { useAuth } from "./features/auth/AuthProvider";
@@ -19,12 +20,9 @@ const AboutPage = lazy(async () => ({ default: (await import("./pages/AboutPage"
 
 function RouteLoadingScreen() {
   return (
-    <div className="page">
-      <section className="section-card">
-        <span className="eyebrow">Loading</span>
-        <h2>Preparing page</h2>
-        <p className="subtle">Loading the next view and keeping your admin session active.</p>
-      </section>
+    <div className="page" role="status">
+      <div className="page-placeholder" aria-hidden="true" />
+      <p className="sr-only">Preparing page</p>
     </div>
   );
 }
@@ -52,24 +50,19 @@ const router = createBrowserRouter([
 
 function LoadingScreen() {
   return (
-    <main className="auth-screen">
-      <section className="auth-card">
-        <span className="eyebrow">Loading</span>
-        <h1>Checking admin session</h1>
-      </section>
-    </main>
+    <AuthScreen>
+      <h1>Checking admin session</h1>
+      <p className="subtle">Restoring your administrator session.</p>
+    </AuthScreen>
   );
 }
 
 function AuthErrorScreen({ error }: { error: ApiError }) {
   return (
-    <main className="auth-screen">
-      <section className="auth-card">
-        <span className="eyebrow">Error</span>
-        <h1>Authentication bootstrap failed</h1>
-        <p className="subtle">{error.message}</p>
-      </section>
-    </main>
+    <AuthScreen>
+      <h1>Authentication bootstrap failed</h1>
+      <p className="subtle">{error.message}</p>
+    </AuthScreen>
   );
 }
 

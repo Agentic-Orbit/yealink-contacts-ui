@@ -1,3 +1,5 @@
+import { Dialog } from "./Dialog";
+
 type ConfirmDialogProps = {
   open: boolean;
   title: string;
@@ -26,21 +28,17 @@ export function ConfirmDialog({
   }
 
   return (
-    <div className="dialog-backdrop" role="presentation" onClick={onCancel}>
-      <div
-        aria-describedby="confirm-dialog-description"
-        aria-labelledby="confirm-dialog-title"
-        aria-modal="true"
-        className="dialog-card"
-        role="dialog"
-        onClick={(event) => event.stopPropagation()}
-      >
-        <div className="dialog-copy">
-          <h2 id="confirm-dialog-title">{title}</h2>
-          <p id="confirm-dialog-description">{message}</p>
-        </div>
-        <div className="button-row">
-          <button type="button" className="ghost-button" onClick={onCancel}>
+    <Dialog
+      label={title}
+      descriptionId="confirm-dialog-description"
+      className="dialog-card"
+      onDismiss={() => { if (!isConfirming) onCancel(); }}
+    >
+      <div className="dialog-body">
+        <h2>{title}</h2>
+        <p id="confirm-dialog-description">{message}</p>
+        <div className="button-row dialog-actions">
+          <button type="button" className="ghost-button" onClick={onCancel} disabled={isConfirming}>
             {cancelLabel}
           </button>
           <button
@@ -53,6 +51,6 @@ export function ConfirmDialog({
           </button>
         </div>
       </div>
-    </div>
+    </Dialog>
   );
 }

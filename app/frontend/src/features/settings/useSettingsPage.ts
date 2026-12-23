@@ -12,10 +12,7 @@ function formatPasskeyClientError(error: Error): string {
     return "This authenticator already has a passkey for this site. Remove the existing entry first, or use another browser or security key.";
   }
   if (error.message.includes("not allowed by the user agent")) {
-    return (
-      "The browser blocked the passkey request. Accept the system passkey prompt, or cancel and retry. " +
-      "For local dev use http://localhost:5173 consistently."
-    );
+    return "The browser blocked the request. Try again and approve the passkey prompt on your device.";
   }
   return error.message;
 }
@@ -38,16 +35,16 @@ export function useSettingsPage() {
 
   const updateMutation = useMutation({
     mutationFn: api.updateAppSettings,
-    onSuccess: async () => {
+    onSuccess: (settings) => {
+      queryClient.setQueryData(["app-settings"], settings);
       toast.push("success", "Settings saved.");
-      await queryClient.invalidateQueries({ queryKey: ["app-settings"] });
     },
     onError: (error: Error) => toast.push("error", error.message),
   });
 
   const registerPasskeyMutation = useMutation({
     mutationFn: async () => {
-      const { options } = await api.getPasskeyRegistrationOptions({ label: passkeyLabel });
+      const { options } = await api.getPasskeyRegistrationOptions({ label: passkeyLabel.trim() });
       const credential = await startRegistration({
         optionsJSON: options,
       });
@@ -75,10 +72,9 @@ export function useSettingsPage() {
   return {
     deletePasskeyMutation,
     passkeyLabel,
-    passkeys: passkeysQuery.data ?? [],
+    passkeysQuery,
     registerPasskeyMutation,
     setPasskeyLabel,
-    settings: settingsQuery.data,
     settingsQuery,
     updateMutation,
     user,

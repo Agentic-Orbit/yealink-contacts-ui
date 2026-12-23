@@ -1,0 +1,51 @@
+.directory-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 450px) minmax(175px, 26%);
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.directory-toolbar input[type="search"] { padding-right: 12px; }
+.contacts .table-wrap { margin-inline: calc(-1 * var(--gutter)); }
+.data-table { width: 100%; border-collapse: collapse; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.data-table td, .data-table th { padding: 15px 12px; text-align: left; border-block: 1px solid var(--border); }
+.data-table th { background: var(--table-head-bg); color: var(--table-head-fg); font-size: .8125rem; padding-block: 11px; }
+.data-table tr:hover td { background: var(--table-hover); }
+.data-table :is(td, th):first-child { padding-left: var(--gutter); width: 27%; }
+.data-table td:last-child { padding-right: var(--gutter); text-align: right; white-space: nowrap; }
+.data-table td:nth-child(4) { width: 20%; }
+.data-table td:nth-child(5) { text-align: center; }
+.data-table .text-link { min-height: 36px; }
+.contact-name { display: flex; align-items: center; gap: 10px; }
+.contact-name .subtle { font-size: .8125rem; margin: 2px 0 0; }
+.contacts .pagination-row { font-size: .875rem; }
+.contact-drawer { width: 480px; margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; max-width: 100%; border-radius: 0; }
+.contact-drawer .dialog-body { min-height: 100%; }
+.contact-drawer .contact-name { font-size: 1.25rem; }
+.contact-drawer .avatar { width: 48px; height: 48px; font-size: 1rem; }
+.contact-properties {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.3fr);
+  border-block: 1px solid var(--border);
+  padding-block: 22px;
+  margin-block: 10px;
+  font-size: .875rem;
+  gap: 16px;
+}
+.contact-properties dt { color: var(--muted); }
+.contact-properties dd { font-weight: 660; }
+.contact-drawer .button-row { margin-top: 12px; }
+@media (max-width: 1130px) {
+  .data-table :is(th, td):nth-child(3), .data-table :is(th, td):nth-child(5) { display: none; }
+  .data-table :is(th, td):first-child { width: 38%; }
+  .data-table td:nth-child(4) { width: 25%; }
+}
+@media (max-width: 700px) {
+  .directory-toolbar { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .data-table :is(th, td):nth-child(2), .pagination-row button span { display: none; }
+  .data-table td, .data-table th { padding: 12px 6px; }
+  .data-table .avatar { display: none; }
+  .data-table :is(th, td):first-child { width: 42%; }
+  .data-table td:nth-child(4) { width: auto; }
+  .data-table td:last-child { width: 56px; }
+}

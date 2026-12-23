@@ -1,0 +1,90 @@
+.source-editor {
+  max-width: 860px;
+}
+
+.source-form .subtle {
+  font-size: .875rem;
+  max-width: 70ch;
+}
+
+.source-form > .checkbox-row {
+  align-self: end;
+  min-height: 43px;
+}
+
+.source-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-margin-block: 24px;
+}
+
+.source-row + .source-row {
+  margin-top: 16px;
+}
+
+.source-row > .list-card-header {
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.source-title,
+.source-settings {
+  display: flex;
+  gap: 8px 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.source-title strong {
+  font-size: 1rem;
+}
+
+.source-settings {
+  justify-content: space-between;
+}
+
+.source-settings p {
+  flex: 1 1 30ch;
+}
+
+.source-row details {
+  font-size: .875rem;
+}
+
+.source-connection p {
+  margin: 0;
+  max-width: 70ch;
+}
+
+.source-books {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.source-books legend {
+  font-weight: 750;
+  padding: 0;
+  margin-bottom: 4px;
+}
+
+.source-book-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin-top: 4px;
+}
+
+.source-book-options .checkbox-row {
+  min-height: 40px;
+  min-width: 0;
+}
+
+@media (max-width: 480px) {
+  .source-row .button-row,
+  .source-row .button-row button {
+    flex: 1 1 100%;
+  }
+}

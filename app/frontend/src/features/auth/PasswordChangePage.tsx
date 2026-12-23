@@ -5,11 +5,12 @@ import { useToast } from "../../hooks/useToast";
 import { api } from "../../lib/api";
 import { markBootstrapPasswordChanged } from "./bootstrapState";
 import { useAuth } from "./AuthProvider";
+import { AuthScreen, PasswordField } from "./AuthScreen";
 
 export function PasswordChangePage() {
   const toast = useToast();
   const { user, refresh } = useAuth();
-  const [currentPassword, setCurrentPassword] = useState("admin");
+  const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
@@ -27,56 +28,27 @@ export function PasswordChangePage() {
   });
 
   return (
-    <main className="auth-screen">
-      <section className="auth-card">
-        <span className="eyebrow">First login</span>
-        <h1>Change the bootstrap password</h1>
-        <p className="subtle">
-          Signed in as <strong>{user?.username}</strong>. The admin UI stays locked until this password is replaced.
-        </p>
-        <form
-          className="auth-form"
-          onSubmit={(event) => {
-            event.preventDefault();
-            if (newPassword !== confirmPassword) {
-              toast.push("error", "The new passwords do not match.");
-              return;
-            }
-            changeMutation.mutate({ current_password: currentPassword, new_password: newPassword });
-          }}
-        >
-          <label>
-            <span>Current password</span>
-            <input
-              type="password"
-              value={currentPassword}
-              onChange={(event) => setCurrentPassword(event.target.value)}
-              autoComplete="current-password"
-            />
-          </label>
-          <label>
-            <span>New password</span>
-            <input
-              type="password"
-              value={newPassword}
-              onChange={(event) => setNewPassword(event.target.value)}
-              autoComplete="new-password"
-            />
-          </label>
-          <label>
-            <span>Confirm new password</span>
-            <input
-              type="password"
-              value={confirmPassword}
-              onChange={(event) => setConfirmPassword(event.target.value)}
-              autoComplete="new-password"
-            />
-          </label>
-          <button type="submit" className="primary-button" disabled={changeMutation.isPending}>
-            {changeMutation.isPending ? "Saving..." : "Change password"}
-          </button>
-        </form>
-      </section>
-    </main>
+    <AuthScreen>
+      <h1 aria-label="Change the bootstrap password">Set a new password</h1>
+      <p className="subtle">Choose a password of at least 8 characters for <strong>{user?.username}</strong> to continue.</p>
+      <form
+        className="auth-form"
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (newPassword !== confirmPassword) {
+            toast.push("error", "The new passwords do not match.");
+            return;
+          }
+          changeMutation.mutate({ current_password: currentPassword, new_password: newPassword });
+        }}
+      >
+        <PasswordField label="Current password" value={currentPassword} onChange={setCurrentPassword} />
+        <PasswordField label="New password" value={newPassword} onChange={setNewPassword} isNew />
+        <PasswordField label="Confirm new password" value={confirmPassword} onChange={setConfirmPassword} isNew />
+        <button type="submit" className="primary-button" disabled={changeMutation.isPending}>
+          {changeMutation.isPending ? "Saving…" : "Change password"}
+        </button>
+      </form>
+    </AuthScreen>
   );
 }

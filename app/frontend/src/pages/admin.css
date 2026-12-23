@@ -1,0 +1,162 @@
+.admin-settings .page-header nav {
+  gap: 12px 20px;
+}
+
+.admin-passkey-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.admin-passkey-form button {
+  min-height: 43px;
+}
+
+.admin-settings [role="group"],
+.admin-settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.admin-settings-form {
+  gap: 24px;
+}
+
+.admin-settings-form [id]:focus,
+.admin-settings-form :is(input, textarea, select) {
+  scroll-margin-block: 24px 104px;
+}
+
+.admin-settings-form .form-grid,
+.admin-settings-form details {
+  margin-top: 20px;
+}
+
+.admin-settings-form .form-heading p,
+.admin-settings-form details p {
+  font-size: .875rem;
+  margin-top: 4px;
+  max-width: 70ch;
+}
+
+.admin-settings-form .admin-save {
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.admin-settings-form .admin-save[data-dirty="true"] {
+  position: sticky;
+  bottom: 0;
+  padding-block: 12px;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+
+.admin-facts > div,
+.admin-resources .text-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-block: 12px;
+  font-size: .875rem;
+}
+
+.admin-facts > div + div,
+.admin-resources a + a {
+  border-top: 1px solid var(--border);
+}
+
+.admin-facts dt {
+  color: var(--muted);
+  flex-shrink: 0;
+  max-width: 48%;
+}
+
+.admin-facts dd {
+  text-align: right;
+  font-weight: 680;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-resources .text-link {
+  align-items: center;
+}
+
+.admin-job summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 10px;
+  align-items: center;
+  list-style: none;
+}
+
+.admin-job summary::-webkit-details-marker {
+  display: none;
+}
+
+.admin-job .subtle {
+  display: block;
+  margin-top: 4px;
+  font-size: .875rem;
+}
+
+.admin-history time {
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-job summary > svg {
+  transition: transform var(--ease);
+}
+
+.admin-job details[open] summary > svg {
+  transform: rotate(180deg);
+}
+
+.admin-job .admin-facts > div {
+  padding-block: 6px;
+}
+
+.admin-log-error {
+  color: var(--danger);
+}
+
+@media (max-width: 680px) {
+  .admin-passkey-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-settings-form {
+    gap: 16px;
+  }
+
+  .admin-settings-form .admin-save[data-dirty="true"] {
+    position: static;
+  }
+}
+
+.admin-history .status-muted {
+  background: var(--chip-bg);
+  color: var(--chip-fg);
+}
+
+.admin-job .stack {
+  padding-top: 12px;
+}
+
+.admin-job-events {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.admin-job-events li + li {
+  margin-top: 6px;
+}
+
+.admin-job .error-box {
+  margin-top: 12px;
+}

@@ -1,74 +1,72 @@
 import { useQuery } from "@tanstack/react-query";
+import { ArrowUpRight } from "lucide-react";
 
+import { QueryStatePanel } from "../components/QueryStatePanel";
 import { SectionCard } from "../components/SectionCard";
 import { api } from "../lib/api";
 import { useI18n } from "../lib/i18n";
 import { projectMeta } from "../lib/projectMeta";
+import "./admin.css";
 
 export function AboutPage() {
-  const { t } = useI18n();
-  const { data: settings } = useQuery({ queryKey: ["app-settings"], queryFn: api.getAppSettings });
+  const { t, locale } = useI18n();
+  const settings = useQuery({ queryKey: ["app-settings"], queryFn: api.getAppSettings });
+  const german = locale === "de";
+  const resources = [
+    { label: t("repository"), href: projectMeta.repositoryUrl },
+    { label: `${t("containers")} · Docker Hub`, href: projectMeta.dockerHubUrl },
+    { label: `GitHub ${t("issues")}`, href: projectMeta.issuesUrl },
+    { label: german ? "Hilfe und Meldewege" : "Support and reporting guidelines", href: projectMeta.supportUrl },
+  ];
 
   return (
     <div className="page">
       <header className="page-header">
         <div>
-          <span className="eyebrow">{t("aboutEyebrow")}</span>
-          <h2>{t("aboutTitle")}</h2>
+          <h1>{t("aboutTitle")}</h1>
+          <p>{t("aboutSummary")}</p>
         </div>
       </header>
-      <SectionCard title={t("aboutTitle")}>
-        <div className="stack">
-          <p className="subtle">{t("aboutSummary")}</p>
-          <div className="list-card compact-card">
-            <strong>{t("version")}</strong>
-            <p className="subtle">{settings?.app_version ?? "0.2.8"}</p>
+      <div className="two-column">
+        <SectionCard title={t("appTitle")}>
+          <div className="stack">
+            <p className="subtle">{t("appTagline")}</p>
+            {settings.isPending ? (
+              <p role="status">{german ? "Version wird geladen…" : "Loading version…"}</p>
+            ) : settings.error ? (
+              <QueryStatePanel
+                tone="error"
+                title={german ? "Version nicht verfügbar" : "Version unavailable"}
+                message={settings.error.message}
+                action={
+                  <button className="ghost-button" onClick={() => settings.refetch()}>
+                    {german ? "Erneut versuchen" : "Retry"}
+                  </button>
+                }
+              />
+            ) : null}
+            <dl className="admin-facts">
+              {settings.data && (
+                <>
+                  <div><dt>{t("version")}</dt><dd>{settings.data.app_version}</dd></div>
+                  <div><dt>{t("releaseModel")}</dt><dd>{settings.data.release_model}</dd></div>
+                </>
+              )}
+              <div><dt>{t("license")}</dt><dd>{projectMeta.licenseName}</dd></div>
+            </dl>
           </div>
-          <div className="list-card compact-card">
-            <strong>{t("releaseModel")}</strong>
-            <p className="subtle">{settings?.release_model ?? "Semantic Versioning via Git tags"}</p>
-          </div>
-          <div className="list-card compact-card">
-            <strong>{t("repository")}</strong>
-            <p className="subtle">
-              <a className="text-link" href={projectMeta.repositoryUrl} target="_blank" rel="noreferrer">
-                {projectMeta.repositoryUrl}
+        </SectionCard>
+        <SectionCard title={t("support")}>
+          <div className="admin-resources">
+            {resources.map(({ label, href }) => (
+              <a key={href} className="text-link" href={href} target="_blank" rel="noreferrer">
+                {label} <ArrowUpRight aria-hidden="true" />
+                <span className="sr-only">{german ? "Öffnet einen neuen Tab" : "Opens in a new tab"}</span>
               </a>
-            </p>
+            ))}
           </div>
-          <div className="list-card compact-card">
-            <strong>{t("issues")}</strong>
-            <p className="subtle">
-              <a className="text-link" href={projectMeta.issuesUrl} target="_blank" rel="noreferrer">
-                {projectMeta.issuesUrl}
-              </a>
-            </p>
-          </div>
-          <div className="list-card compact-card">
-            <strong>{t("containers")}</strong>
-            <p className="subtle">
-              <a className="text-link" href={projectMeta.dockerHubUrl} target="_blank" rel="noreferrer">
-                Docker Hub
-              </a>
-            </p>
-          </div>
-          <div className="list-card compact-card">
-            <strong>{t("license")}</strong>
-            <p className="subtle">{projectMeta.licenseName}</p>
-          </div>
-          <div className="list-card compact-card">
-            <strong>{t("support")}</strong>
-            <p className="subtle">
-              <a className="text-link" href={projectMeta.supportUrl} target="_blank" rel="noreferrer">
-                Community support and reporting guidance
-              </a>
-            </p>
-          </div>
-          <div className="callout">
-            {t("support")}: GitHub issues are the default public contact channel for bugs, feature requests, and release discussions.
-          </div>
-        </div>
-      </SectionCard>
+        </SectionCard>
+      </div>
     </div>
   );
 }

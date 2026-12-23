@@ -79,12 +79,16 @@ export function detectPlatformLabel(userAgent: string, hints: PasskeyLabelHints 
   return "Device";
 }
 
-function hostLabel(deviceHostname: string | null | undefined, siteHostname: string): string {
-  const device = deviceHostname?.trim();
-  if (device) {
-    return device;
+function usableHost(value: string | null | undefined): string {
+  const host = value?.trim() ?? "";
+  if (!host || host.endsWith(".arpa") || host.includes(":") || /^\d{1,3}(?:\.\d{1,3}){3}$/.test(host)) {
+    return "";
   }
-  return siteHostname.trim() || "this site";
+  return host;
+}
+
+function hostLabel(deviceHostname: string | null | undefined, siteHostname: string): string {
+  return usableHost(deviceHostname) || usableHost(siteHostname) || "this site";
 }
 
 /** Suggested label shown before the user registers a passkey. */

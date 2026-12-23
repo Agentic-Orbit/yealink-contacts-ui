@@ -43,4 +43,12 @@ describe("suggestPasskeyLabel", () => {
       "Chrome · Windows · localhost",
     );
   });
+
+  it("ignores reverse-DNS and numeric hosts", () => {
+    expect(
+      suggestPasskeyLabel("localhost", "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) Chrome/128.0", {
+        deviceHostname: "1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa",
+      }),
+    ).toBe("Chrome · macOS · localhost");
+  });
 });

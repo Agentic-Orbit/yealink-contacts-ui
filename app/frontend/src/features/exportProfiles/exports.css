@@ -1,0 +1,90 @@
+.export-profile-name,
+.export-profile-rules {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.export-profile-name strong { font-size: 1.0625rem; }
+.export-profile-rules {
+  gap: 4px 24px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.export-profile-form { display: grid; gap: 24px; }
+.export-profile-form fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.export-profile-form fieldset:not(:last-of-type) {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+.export-profile-form legend.form-heading {
+  margin-bottom: 16px;
+  font-size: 1.125rem;
+  font-weight: 760;
+  letter-spacing: -.02em;
+}
+.export-profile-form .checkbox-row { align-self: center; }
+
+.export-profile-picker { width: min(100%, 17rem); }
+.export-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--bg);
+}
+.export-group button {
+  flex: 1 1 auto;
+  padding: 10px 8px;
+  border-radius: 7px;
+  font-size: .875rem;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  transition: color var(--ease), background-color var(--ease);
+}
+.export-group button:hover { color: var(--accent-text); }
+.export-group button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.export-numbers { font-variant-numeric: tabular-nums; }
+.export-scroll {
+  max-height: min(52dvh, 32rem);
+  overflow: auto;
+  padding: 4px;
+  margin: -4px;
+}
+.export-scroll > .list-card { flex: none; }
+.export-scroll .list-card-header { gap: 4px 16px; }
+.phonebook-url,
+.phonebook-setup pre {
+  display: block;
+  padding: 10px 12px;
+  background: var(--bg);
+  border-radius: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: normal;
+  user-select: all;
+}
+.phonebook-url { margin: 12px 0; }
+.phonebook-setup { scroll-margin-top: 5rem; }
+.phonebook-setup summary { font-size: 1.0625rem; }
+.phonebook-setup .two-column { margin-block: 8px; }
+.phonebook-setup .button-row { gap: 12px 24px; }
+
+@media (min-width: 1051px) {
+  .export-overview { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+}
+@media (max-width: 680px) {
+  .export-profile-picker { width: 100%; }
+  .export-profile-form .checkbox-row { min-height: 40px; }
+  .export-group button { min-height: 44px; }
+}

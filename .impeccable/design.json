@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-20T23:40:00.000Z",
+  "title": "Design System: Yealink Contacts Sync",
+  "extensions": {
+    "colorMeta": {
+      "accent": { "role": "primary", "displayName": "Cobalt", "canonical": "#244ff0", "tonalRamp": ["#0d1f6b", "#163bcb", "#244ff0", "#5175f6", "#8aa4fa", "#c5d4fd", "#eaf0ff", "#f5f7fc"] },
+      "bg": { "role": "neutral", "displayName": "Ice Canvas", "canonical": "#f5f7fc", "tonalRamp": ["#132040", "#53627d", "#bac6da", "#dce3ef", "#e8efff", "#f5f7fc", "#fafbfe", "#ffffff"] },
+      "text": { "role": "neutral", "displayName": "Ink", "canonical": "#132040", "tonalRamp": ["#0b1428", "#132040", "#2a3b63", "#53627d", "#8b97ad", "#c5cddd", "#e6eaf2", "#f7f8fb"] },
+      "success": { "role": "success", "displayName": "Teal", "canonical": "#08755c", "tonalRamp": ["#04382c", "#08755c", "#1f9a78", "#5dbea3", "#9ad7c6", "#c9ebe1", "#e2f7ee", "#f4fcf9"] },
+      "danger": { "role": "danger", "displayName": "Crimson", "canonical": "#b52438", "tonalRamp": ["#5c101c", "#b52438", "#d14a5c", "#e48a96", "#f0b8c0", "#f8d5da", "#fff0f1", "#fff8f8"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Page title", "purpose": "One h1 per page." },
+      "title": { "displayName": "Section title", "purpose": "Card and route headings." },
+      "body": { "displayName": "Body", "purpose": "Page copy and supporting text." },
+      "label": { "displayName": "Label", "purpose": "Controls, fields, and route labels." }
+    },
+    "shadows": [
+      { "name": "dialog", "value": "0 24px 80px #0d235230", "purpose": "Native dialog elevation." },
+      { "name": "toast", "value": "0 6px 20px #12224820", "purpose": "Toast separation from the page." }
+    ],
+    "motion": [
+      { "name": "ease-standard", "value": "170ms cubic-bezier(.2,.75,.3,1)", "purpose": "Hover, focus, and control color changes." }
+    ],
+    "breakpoints": [
+      { "name": "nav", "value": "900px" },
+      { "name": "auth", "value": "800px" },
+      { "name": "compact", "value": "680px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single next action on a screen.",
+      "html": "<button class=\"ds-btn-primary\">Add source</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 9px 15px; border: 1px solid transparent; border-radius: 9px; background: #244ff0; color: #fff; font: 710 0.875rem/1.4 Manrope, sans-serif; } .ds-btn-primary:hover { background: #163bcb; } .ds-btn-primary:focus-visible { outline: 3px solid #5175f6; outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary actions that stay on the current task.",
+      "html": "<button class=\"ds-btn-ghost\">Back to sources</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; min-height: 40px; padding: 9px 15px; border: 1px solid #bac6da; border-radius: 9px; background: #fff; color: #132040; font: 710 0.875rem/1.4 Manrope, sans-serif; } .ds-btn-ghost:hover { background: #f5f7fc; border-color: #94a3c1; } .ds-btn-ghost:focus-visible { outline: 3px solid #5175f6; outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Standard labeled input.",
+      "html": "<label class=\"ds-field\">Username<input class=\"ds-input\" placeholder=\"Enter your username\"></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 7px; color: #132040; font: 680 0.875rem/1.45 Manrope, sans-serif; } .ds-input { min-height: 43px; padding: 10px 12px; border: 1px solid #bac6da; border-radius: 9px; background: #fff; color: #132040; font: 530 0.9375rem/1.45 Manrope, sans-serif; } .ds-input::placeholder { color: #64718a; } .ds-input:focus { border-color: #244ff0; outline: 2px solid #aabfff; outline-offset: 1px; }"
+    },
+    {
+      "name": "Navigation Link",
+      "kind": "nav",
+      "refersTo": "nav-active",
+      "description": "Rail item, active and inactive.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link is-active\" href=\"#\">Dashboard</a><a class=\"ds-nav-link\" href=\"#\">Sources</a></nav>",
+      "css": ".ds-nav { display: flex; flex-direction: column; gap: 5px; width: 208px; font-family: Manrope, sans-serif; } .ds-nav-link { display: flex; padding: 12px 15px; border-radius: 10px; color: #475774; font-weight: 640; text-decoration: none; } .ds-nav-link:hover { background: #f5f7fc; color: #132040; } .ds-nav-link.is-active { background: #eaf0ff; color: #1945df; font-weight: 770; } .ds-nav-link:focus-visible { outline: 3px solid #5175f6; outline-offset: 3px; }"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "refersTo": "card",
+      "description": "Active, inactive, and error state.",
+      "html": "<span class=\"ds-pill ds-pill-success\">Active</span>",
+      "css": ".ds-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 100px; background: #eef2f8; color: #475875; font: 700 0.8125rem/1.4 Manrope, sans-serif; } .ds-pill::before { content: \"\"; width: 6px; height: 6px; border-radius: 50%; background: currentColor; } .ds-pill-success { background: #e2f7ee; color: #08755c; }"
+    },
+    {
+      "name": "Section Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Primary work surface for lists, forms, and empty states.",
+      "html": "<section class=\"ds-card\"><h2>Configured sources</h2><p>Add Google Contacts, CardDAV or Nextcloud Contacts to start your first import.</p></section>",
+      "css": ".ds-card { padding: 24px; border: 1px solid #dce3ef; border-radius: 16px; background: #fff; color: #132040; font-family: Manrope, sans-serif; } .ds-card h2 { margin: 0 0 8px; font-size: 1.125rem; letter-spacing: -0.02em; } .ds-card p { margin: 0; color: #53627d; font-size: 0.875rem; }"
+    },
+    {
+      "name": "Phonebook Route",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "The source-to-phone path with one current stop.",
+      "html": "<ol class=\"ds-route\"><li class=\"is-current\">Sources</li><li>Contacts</li><li>Profiles</li><li>Exported</li><li>Phone setup</li></ol>",
+      "css": ".ds-route { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding: 22px; list-style: none; border: 1px solid #d5e0ff; border-radius: 16px; background: #e8efff; color: #3c5078; font: 680 0.875rem/1.4 Manrope, sans-serif; } .ds-route li { position: relative; } .ds-route .is-current { color: #1942d3; font-weight: 800; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Blue Route",
+    "overview": "The admin app is a daylight office tool. An administrator follows contacts from a connected source, through local records and export rules, to a phonebook URL. The first screen names the next unfinished stop; later visits keep sync status and the same path visible.\n\nWhite work surfaces sit on an ice-blue canvas. Cobalt is reserved for the current action and the active stop. Manrope carries both titles and controls. Line icons come from Lucide, drawn at a consistent stroke.",
+    "keyCharacteristics": [
+      "One connected source-to-phone route, with one primary next step",
+      "Ice canvas, white surfaces, cobalt actions, teal success",
+      "Manrope throughout, with tabular numbers for counts and phone values",
+      "Slim left navigation on desktop; a drawer on narrow screens"
+    ],
+    "rules": [
+      { "name": "The Cobalt Reserve Rule", "body": "Cobalt marks the next action and the current stop. It is not a wash for whole pages.", "section": "colors" },
+      { "name": "The One Face Rule", "body": "Do not introduce a second UI typeface. Monospace is only for code, URLs, and template expressions.", "section": "typography" },
+      { "name": "The Flat Work Surface Rule", "body": "Cards do not combine a border with a wide soft shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep one primary next step on the dashboard, derived from real source, contact, and export counts.",
+      "Do keep the source-to-phone route visible on sign-in and on the dashboard, including narrow screens.",
+      "Do use Manrope, Lucide line icons, and the cobalt/ice/white tokens above.",
+      "Do keep phonebook URLs copyable and say when localhost will not work for a desk phone."
+    ],
+    "donts": [
+      "Don't infer that a phone has fetched the phonebook. The app only knows the export and the URL.",
+      "Don't hide setup behind totals alone. The next unfinished stop stays named.",
+      "Don't use kickers above headings, gradient text, or decorative glass.",
+      "Don't restyle the standalone German CSV converter as part of this admin system."
+    ]
+  }
+}
